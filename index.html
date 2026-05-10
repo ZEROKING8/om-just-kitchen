@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطبخ أم جاست - المنيو الكاملة</title>
+    <style>
+        /* --- الإعدادات العامة (نفس استايل الصور) --- */
+        body {
+            background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .menu-container {
+            background-color: rgba(0, 0, 0, 0.85);
+            width: 95%;
+            max-width: 750px;
+            padding: 30px;
+            border-radius: 25px;
+            border: 2px solid #e67e22;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        h1 { text-align: center; color: #e67e22; margin-bottom: 40px; text-shadow: 2px 2px 10px #000; font-size: 2.5em; }
+
+        .section-title {
+            color: #fff;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            font-size: 1.8em;
+        }
+
+        .order-list { list-style: none; padding: 0; }
+
+        .order-list li {
+            background: rgba(255, 255, 255, 0.08);
+            margin: 15px 0;
+            padding: 18px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+            border-right: 5px solid #e67e22;
+        }
+
+        .order-list li:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.02);
+        }
+
+        .order-btn {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .order-btn:hover { background-color: #d35400; }
+
+        /* --- ألوان الأقسام المخصصة زي الصور --- */
+        
+        /* قسم العصير (الجديد - أزرق سماوي) */
+        .juice-title { border-bottom-color: #00bcd4; color: #00bcd4; }
+        .juice-list li { border-right-color: #00bcd4; }
+        .juice-list li .order-btn { background-color: #00bcd4; }
+
+        /* قسم الحلو (بينك) */
+        .sweet-title { border-bottom-color: #e91e63; color: #e91e63; }
+        .sweet-list li { border-right-color: #e91e63; }
+        .sweet-list li .order-btn { background-color: #e91e63; }
+
+        /* قسم الدايت (أخضر) */
+        .diet-title { border-bottom-color: #27ae60; color: #27ae60; }
+        .diet-list li { border-right-color: #27ae60; }
+        .diet-list li .order-btn { background-color: #27ae60; }
+
+        /* قسم المشاوي (أحمر داكن) */
+        .grill-title { border-bottom-color: #c0392b; color: #c0392b; }
+        .grill-list li { border-right-color: #c0392b; }
+        .grill-list li .order-btn { background-color: #c0392b; }
+
+        /* قسم البرجر (أصفر/ذهبي) */
+        .burger-title { border-bottom-color: #f1c40f; color: #f1c40f; }
+        .burger-list li { border-right-color: #f1c40f; }
+        .burger-list li .order-btn { background-color: #f1c40f; color: black; }
+
+        /* --- النافذة المنبثقة --- */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.9); justify-content: center; align-items: center; z-index: 1000;
+        }
+        .modal-content {
+            background-color: #2c3e50; padding: 40px; border-radius: 20px; width: 350px; text-align: center; border: 2px solid #e67e22;
+        }
+        .modal-content input { width: 90%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; font-size: 16px; }
+        .confirm-btn { background: #27ae60; color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; margin-top: 15px; }
+        .cancel-btn { background: #c0392b; color: white; border: none; padding: 10px; border-radius: 8px; cursor: pointer; margin-top: 10px; width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div class="menu-container">
+        <h1>🍳 مطبخ أم جاست</h1>
+
+        <div class="section">
+            <h2 class="section-title juice-title">🍹 قسم العصير</h2>
+            <ul class="order-list juice-list">
+                <li><span>واحد مانجا بكسم جاست</span><button class="order-btn" onclick="openOrder('واحد مانجا بكسم جاست')">اطلب الآن</button></li>
+                <li><span>واحد كسم جاست فراوله</span><button class="order-btn" onclick="openOrder('واحد كسم جاست فراوله')">اطلب الآن</button></li>
+                <li><span>كسخت جاست بطيخ</span><button class="order-btn" onclick="openOrder('كسخت جاست بطيخ')">اطلب الآن</button></li>
+                <li><span>كسخت جاست استينج</span><button class="order-btn" onclick="openOrder('كسخت جاست استينج')">اطلب الآن</button></li>
+                <li><span>واحد ميكس اخت جاست</span><button class="order-btn" onclick="openOrder('واحد ميكس اخت جاست')">اطلب الآن</button></li>
+                <li><span>واحد كسم جاست توست</span><button class="order-btn" onclick="openOrder('واحد كسم جاست توست')">اطلب الآن</button></li>
+                <li><span>واحد كسم خالت بنت عمت جاست شوكلاته</span><button class="order-btn" onclick="openOrder('واحد كسم خالت بنت عمت جاست شوكلاته')">اطلب الآن</button></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🔥 ركن المقلي</h2>
+            <ul class="order-list">
+                <li><span>كسخت جاست مقلي</span><button class="order-btn" onclick="openOrder('كسخت جاست مقلي')">اطلب الآن</button></li>
+                <li><span>كسخت جاست مقلي بهارات كتير</span><button class="order-btn" onclick="openOrder('كسخت جاست مقلي بهارات كتير')">اطلب الآن</button></li>
+                <li><span>ظوبر جاست مقلي</span><button class="order-btn" onclick="openOrder('ظوبر جاست مقلي')">اطلب الآن</button></li>
+                <li><span>ظوبر زياد مقلي</span><button class="order-btn" onclick="openOrder('ظوبر زياد مقلي')">اطلب الآن</button></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title sweet-title">🍰 ركن الحلو</h2>
+            <ul class="order-list sweet-list">
+                <li><span>واحد كسم جاست مشكل</span><button class="order-btn" onclick="openOrder('واحد كسم جاست مشكل')">اطلب الآن</button></li>
+                <li><span>واحد كسم جاست ميكس</span><button class="order-btn" onclick="openOrder('واحد كسم جاست ميكس')">اطلب الآن</button></li>
+                <li><span>واحد ظوبر جاست محلي</span><button class="order-btn" onclick="openOrder('واحد ظوبر جاست محلي')">اطلب الآن</button></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title diet-title">🥗 ركن الدايت (صحى)</h2>
+            <ul class="order-list diet-list">
+                <li><span>كسم جاست منغير زيوت</span><button class="order-btn" onclick="openOrder('كسم جاست منغير زيوت')">اطلب الآن</button></li>
+                <li><span>كسم جاست دون دهون</span><button class="order-btn" onclick="openOrder('كسم جاست دون دهون')">اطلب الآن</button></li>
+                <li><span>زوبر جاست دون زيوت</span><button class="order-btn" onclick="openOrder('زوبر جاست دون زيوت')">اطلب الآن</button></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title grill-title">🍢 ركن المشاوي</h2>
+            <ul class="order-list grill-list">
+                <li><span>كسخت جاست مشوي على الفحم</span><button class="order-btn" onclick="openOrder('كسخت جاست مشوي على الفحم')">اطلب الآن</button></li>
+                <li><span>كسخت جاست مشوي</span><button class="order-btn" onclick="openOrder('كسخت جاست مشوي')">اطلب الآن</button></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title burger-title">🍔 ركن البرجر</h2>
+            <ul class="order-list burger-list">
+                <li><span>كسخت جاست برجر</span><button class="order-btn" onclick="openOrder('كسخت جاست برجر')">اطلب الآن</button></li>
+                <li><span>كسخت جاست دبل برجر</span><button class="order-btn" onclick="openOrder('كسخت جاست دبل برجر')">اطلب الآن</button></li>
+                <li><span>كسم جاست دبل برجر</span><button class="order-btn" onclick="openOrder('كسم جاست دبل برجر')">اطلب الآن</button></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <h3 id="orderTitle" style="color: #e67e22;"></h3>
+            <input type="text" id="userName" placeholder="الاسم">
+            <input type="text" id="userPhone" placeholder="رقم التليفون">
+            <input type="text" id="userAddress" placeholder="العنوان">
+            <button class="confirm-btn" onclick="submitOrder()">تأكيد الطلب 🚀</button>
+            <button class="cancel-btn" onclick="closeModal()">إلغاء</button>
+        </div>
+    </div>
+
+    <script>
+        function openOrder(itemName) {
+            document.getElementById('orderTitle').innerText = "طلب: " + itemName;
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        function submitOrder() {
+            const name = document.getElementById('userName').value;
+            if(name) {
+                alert("تم إرسال طلبك بنجاح من مطبخ أم جاست! (الاسم: " + name + ")");
+                closeModal();
+            } else {
+                alert("رجاءً املأ البيانات!");
+            }
+        }
+    </script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
